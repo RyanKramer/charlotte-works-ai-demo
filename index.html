@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charlotte Works &amp; CELC — AI-Enabled Workforce &amp; Ecosystem Navigator (Interactive Prototype)</title>
+  <meta name="description" content="Interactive Proof of Capability prototype for the Charlotte Works &amp; CELC AI-Enabled Workforce &amp; Ecosystem Navigator RFP, built by DynamicDuo LLC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Prototype attribution banner -->
+  <div class="proto-banner" role="region" aria-label="Prototype notice">
+    <div class="proto-banner-inner">
+      <span>
+        <strong>Interactive Prototype by <a href="https://dynamicduo.io" target="_blank" rel="noopener noreferrer">DynamicDuo LLC</a></strong>
+        — Built upfront for Charlotte Works &amp; CELC (Proof of Capability Demo)
+      </span>
+      <span class="proto-pill">Hybrid Architecture: Zero-Token SQL Core + Token-Gated AI</span>
+    </div>
+  </div>
+
+  <!-- Accessibility & Bilingual Toolbar -->
+  <div class="utility-bar" role="region" aria-label="Accessibility and language controls">
+    <div class="utility-bar-inner">
+      <div class="a11y-controls">
+        <span class="util-label">WCAG 2.1 AA:</span>
+        <button type="button" class="util-btn active" data-font="base" aria-pressed="true">A</button>
+        <button type="button" class="util-btn" data-font="lg" aria-pressed="false">A+</button>
+        <button type="button" class="util-btn" data-font="xl" aria-pressed="false">A++</button>
+        <button type="button" class="util-btn" id="btn-contrast" aria-pressed="false">High Contrast</button>
+        <button type="button" class="util-btn" id="btn-spacing" aria-pressed="false">Readable Spacing</button>
+      </div>
+      <div class="lang-controls">
+        <span class="util-label">Language / Idioma:</span>
+        <button type="button" class="util-btn active" id="lang-en" aria-pressed="true">English</button>
+        <button type="button" class="util-btn" id="lang-es" aria-pressed="false">Español</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#main-content" class="brand" aria-label="Charlotte Works Ecosystem Navigator Home">
+        <span class="brand-mark" aria-hidden="true">CW</span>
+        <span>
+          <span class="brand-title">Charlotte Works &amp; CELC</span><br />
+          <span class="brand-sub">Workforce &amp; Ecosystem Navigator</span>
+        </span>
+      </a>
+
+      <nav class="portal-nav" role="tablist" aria-label="Ecosystem portal views">
+        <button type="button" class="portal-tab" role="tab" id="tab-seeker" aria-controls="panel-seeker" aria-selected="true">
+          <span data-i18n="tabSeeker">Job Seeker Navigator</span>
+          <span class="tab-badge">MVP</span>
+        </button>
+        <button type="button" class="portal-tab" role="tab" id="tab-directory" aria-controls="panel-directory" aria-selected="false">
+          <span data-i18n="tabDirectory">24-Partner Directory</span>
+        </button>
+        <button type="button" class="portal-tab" role="tab" id="tab-employer" aria-controls="panel-employer" aria-selected="false">
+          <span data-i18n="tabEmployer">Employers &amp; Small Biz</span>
+          <span class="tab-badge">Ph 2</span>
+        </button>
+        <button type="button" class="portal-tab" role="tab" id="tab-insights" aria-controls="panel-insights" aria-selected="false">
+          <span data-i18n="tabInsights">CELC Insights</span>
+          <span class="tab-badge">Ph 3</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-eyebrow" data-i18n="eyebrow">Charlotte-Mecklenburg Workforce Ecosystem • Phase 1 MVP Prototype</div>
+      <h1 id="hero-heading" data-i18n="heroTitle">Find your next career step — and the local support to reach it.</h1>
+      <p data-i18n="heroDesc">A plain-language, privacy-first navigator connecting Mecklenburg County job seekers, community partners, and employers to real training, living-wage pathways, and wraparound resources.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>800+</strong> O*NET Occupation Schema</div>
+        <div class="hero-stat"><strong>24+</strong> Partner Ecosystem Matrix</div>
+        <div class="hero-stat"><strong>$22.85/hr</strong> Mecklenburg Living-Wage Anchor</div>
+        <div class="hero-stat"><strong>EN / ES</strong> Multilingual Ready</div>
+      </div>
+    </section>
+
+    <!-- PANEL 1: JOB SEEKER NAVIGATOR -->
+    <section id="panel-seeker" class="portal-panel" role="tabpanel" aria-labelledby="tab-seeker">
+      <div class="privacy-strip" role="status">
+        <span aria-hidden="true">&#128274;</span>
+        <span data-i18n="privacyNote">Anonymous Guest Mode Active — No login required. Zero personal data is stored or used to train AI models.</span>
+      </div>
+
+      <div class="two-col">
+        <!-- Left: Intake Form -->
+        <div class="card">
+          <h2 data-i18n="intakeTitle">Tell us where you're starting</h2>
+          <p class="muted" data-i18n="intakeSub">Pick a quick persona or describe your goals and any barriers in plain language.</p>
+
+          <div class="preset-grid" aria-label="Sample resident personas">
+            <button type="button" class="preset-btn" data-preset="young-adult">
+              <span class="preset-title">Young Adult (18–24)</span>
+              <span class="preset-desc">Retail experience, wants tuition-free IT or FinTech career + transit help</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="experienced">
+              <span class="preset-title">Experienced Career Changer</span>
+              <span class="preset-desc">Warehouse/customer service, needs childcare &amp; $26+/hr skilled pathway</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="bilingual">
+              <span class="preset-title">Bilingual Parent (ES/EN)</span>
+              <span class="preset-desc">Healthcare or early education path, needs Spanish coaching &amp; childcare</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="youth">
+              <span class="preset-title">Youth / Under 18 (Guest)</span>
+              <span class="preset-desc">High school junior exploring CMS CTE, hands-on trades &amp; summer work</span>
+            </button>
+          </div>
+
+          <form id="navigator-form" novalidate>
+            <div class="field">
+              <label for="goal-text">What kind of work or training are you looking for? (Plain language)</label>
+              <textarea id="goal-text" placeholder="Example: I've worked retail and customer service for 3 years. I like computers and troubleshooting, need at least $25/hr, and take the LYNX Blue Line..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="edu-select">Current Education / Experience</label>
+                <select id="edu-select">
+                  <option value="youth">High School Student (Under 18)</option>
+                  <option value="hs" selected>High School / GED / Career Starter</option>
+                  <option value="some_college">Some College / Experienced Worker</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wage-select">Target Wage Goal</label>
+                <select id="wage-select">
+                  <option value="20">$20+/hr (Entry / Earn &amp; Learn)</option>
+                  <option value="23" selected>$23+/hr (Mecklenburg Living Wage)</option>
+                  <option value="28">$28+/hr (Mid-Career Growth)</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Life-Stabilization &amp; Wraparound Supports Needed (Optional)</legend>
+              <div class="chip-group">
+                <label class="chip"><input type="checkbox" name="barrier" value="childcare" /> Childcare</label>
+                <label class="chip"><input type="checkbox" name="barrier" value="transportation" /> CATS / Transit</label>
+                <label class="chip"><input type="checkbox" name="barrier" value="housing" /> Rent / Utilities</label>
+                <label class="chip"><input type="checkbox" name="barrier" value="digital" /> Digital / Laptop Access</label>
+                <label class="chip"><input type="checkbox" name="barrier" value="spanish" /> Spanish / ESL Support</label>
+                <label class="chip"><input type="checkbox" name="barrier" value="ged" /> GED / Equivalency</label>
+              </div>
+            </fieldset>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-primary" data-i18n="btnNavigate">Build My Action Plan</button>
+              <button type="button" class="btn-secondary" id="btn-crisis-demo">Test Crisis Guardrail</button>
+              <button type="button" class="btn-secondary" id="btn-reset" data-i18n="btnReset">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Navigator Output -->
+        <div class="card" id="results-card" aria-live="polite">
+          <div class="card-header">
+            <div>
+              <h2>Your Sequenced Action Plan</h2>
+              <p class="muted" id="results-subtitle">Select a persona or enter your goals to see deterministic pathway scoring and wraparound sequencing.</p>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-print" hidden>Print / Save Plan</button>
+          </div>
+
+          <div id="crisis-slot"></div>
+          <div id="youth-slot"></div>
+          <div id="navigator-output">
+            <div class="ai-summary-box">
+              <strong>How this hybrid prototype works:</strong>
+              <p style="margin:6px 0 0; font-size:0.9rem;">
+                When you submit your goals, the <strong>deterministic relational engine</strong> calculates O*NET skill-transferability overlap, Mecklenburg living-wage alignment, and partner eligibility at <strong>zero LLM token cost</strong>. A lightweight conversational layer then explains <em>why</em> each step fits and sequences life-stabilization supports before training.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: 24-PARTNER ECOSYSTEM DIRECTORY -->
+    <section id="panel-directory" class="portal-panel" role="tabpanel" aria-labelledby="tab-directory" hidden>
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="dirTitle">Charlotte-Mecklenburg Ecosystem Directory</h2>
+            <p class="muted" data-i18n="dirSub">Filter verified regional workforce, training, wraparound, and small-business partners. Includes partner stewardship verification workflow.</p>
+          </div>
+          <span class="score-badge" id="dir-count">18 Verified Partners</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="dir-search" placeholder="Search by organization, service, or keyword (e.g. HVAC, childcare, Spanish)..." aria-label="Search ecosystem partners" />
+          <select id="dir-category" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="Career Coaching">Career Coaching</option>
+            <option value="Training &amp; Credentials">Training &amp; Credentials</option>
+            <option value="Childcare &amp; Family">Childcare &amp; Family</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Housing &amp; Utilities">Housing &amp; Utilities</option>
+            <option value="Youth &amp; Young Adults">Youth &amp; Young Adults</option>
+            <option value="Small Business Support">Small Business Support</option>
+          </select>
+          <select id="dir-lang" aria-label="Filter by language">
+            <option value="all">All Languages</option>
+            <option value="ES">Spanish Available (ES)</option>
+          </select>
+          <button type="button" class="btn-secondary" id="dir-clear">Reset Filters</button>
+        </div>
+      </div>
+
+      <div id="directory-grid" class="dir-grid"></div>
+    </section>
+
+    <!-- PANEL 3: EMPLOYERS & SMALL BUSINESS -->
+    <section id="panel-employer" class="portal-panel" role="tabpanel" aria-labelledby="tab-employer" hidden>
+      <div class="card" style="margin-bottom:22px;">
+        <h2 data-i18n="empTitle">Employer Talent &amp; Wage Benchmarking (Phase 2 Preview)</h2>
+        <p class="muted" data-i18n="empSub">Compare Mecklenburg County wages against local living-wage benchmarks and connect directly to training pipelines and WIOA hiring supports.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Regional Wage &amp; Pipeline Benchmark</h3>
+          <div class="field">
+            <label for="emp-role-select">Select Target Role in Mecklenburg County</label>
+            <select id="emp-role-select"></select>
+          </div>
+          <div id="emp-benchmark-output"></div>
+        </div>
+
+        <div class="card">
+          <h3>Employer Talent &amp; Small-Business Intake</h3>
+          <p class="muted" style="margin-bottom:14px;">Preview of the Phase 2 intake routing Charlotte employers to WIOA On-the-Job Training (up to 50% wage reimbursement), CPCC custom training, and SBTDC/CSBDF small-business resources.</p>
+          <form id="employer-form">
+            <div class="field">
+              <label for="emp-company">Business / Organization Name</label>
+              <input type="text" id="emp-company" placeholder="e.g. Queen City Precision Manufacturing" required />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="emp-size">Company Size</label>
+                <select id="emp-size">
+                  <option>Small Business (1–25 employees)</option>
+                  <option>Growing Firm (26–100 employees)</option>
+                  <option>Mid-Market / Enterprise (100+)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="emp-need">Primary Need</label>
+                <select id="emp-need">
+                  <option>Hire Trained Talent (WIOA / CPCC / Per Scholas)</option>
+                  <option>WIOA On-the-Job Training (OJT) Wage Subsidy</option>
+                  <option>Small Business Capital &amp; Advisory (CSBDF / SBTDC)</option>
+                  <option>Upskill Existing Employees</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Preview Partner Routing</button>
+          </form>
+          <div id="employer-form-result" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: CELC EXECUTIVE INSIGHTS -->
+    <section id="panel-insights" class="portal-panel" role="tabpanel" aria-labelledby="tab-insights" hidden>
+      <div class="card" style="margin-bottom:22px;">
+        <h2 data-i18n="insTitle">CELC &amp; Executive Ecosystem Insights (Phase 3 Preview)</h2>
+        <p class="muted" data-i18n="insSub">Privacy-preserving, aggregated analytics showing unmet wraparound demand, training pipeline gaps, and hybrid AI cost sustainability.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Zero-Token Resolution</div>
+          <div class="kpi-val">78%</div>
+          <div class="kpi-sub">Deterministic SQL + O*NET scoring</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Top Unmet Barrier</div>
+          <div class="kpi-val">Childcare</div>
+          <div class="kpi-sub">41% of Mecklenburg intakes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg. Action Plan Time</div>
+          <div class="kpi-val">92 sec</div>
+          <div class="kpi-sub">Plain-language mobile intake</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">PII Stored in Guest Mode</div>
+          <div class="kpi-val">Zero</div>
+          <div class="kpi-sub">Aggregate-only CELC telemetry</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Top Wraparound Barriers Flagged (Aggregate Sample)</h3>
+          <p class="muted" style="margin-bottom:14px;">Aggregated from anonymous session tags — enables CELC leaders to target regional philanthropic and public investment.</p>
+          <div class="bar-row">
+            <div class="bar-label"><span>Childcare Access &amp; Subsidies (CCRI)</span><span>41%</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width:41%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Shift-Aligned Transit (CATS / LYNX)</span><span>34%</span></div>
+            <div class="bar-track"><div class="bar-fill forest" style="width:34%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Emergency Rent &amp; Utilities (Crisis Assistance)</span><span>26%</span></div>
+            <div class="bar-track"><div class="bar-fill navy" style="width:26%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Digital Literacy &amp; Device Access</span><span>22%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:22%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Spanish / Bilingual Navigation</span><span>19%</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width:19%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Interactive Hybrid AI Cost Sustainability Model (Q5 Baseline)</h3>
+          <p class="muted" style="margin-bottom:14px;">Adjust monthly session volume to see how pairing deterministic PostgreSQL pathway math with token-gated LLM synthesis keeps operating costs predictable at public scale.</p>
+          <div class="field">
+            <label for="session-slider">Monthly Resident Sessions: <strong id="slider-val">1,000</strong> / month</label>
+            <input type="range" id="session-slider" min="500" max="25000" step="500" value="1000" style="width:100%;" />
+          </div>
+          <div id="cost-model-output"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Partner Stewardship Update Modal -->
+  <div class="modal-backdrop" id="steward-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h3 id="modal-title">Partner Resource Stewardship Verification</h3>
+      <p class="muted" id="modal-partner-name" style="margin-bottom:12px;"></p>
+      <form id="steward-form">
+        <div class="field">
+          <label for="steward-status">Listing Status</label>
+          <select id="steward-status">
+            <option>Confirmed Accurate — No Changes Needed</option>
+            <option>Update Eligibility / Waitlist Status</option>
+            <option>Update Contact Phone / Hours / Language</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="steward-note">Notes for Charlotte Works Content Steward</label>
+          <textarea id="steward-note" placeholder="e.g. Next WIOA HVAC cohort opens February 3, 2027; bilingual intake available Tue/Thu."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Submit Verification</button>
+          <button type="button" class="btn-secondary" id="modal-close">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Charlotte Works &amp; CELC — AI-Enabled Workforce &amp; Ecosystem Navigator Prototype</strong><br />
+        Demonstrates modular 4-portal architecture, deterministic O*NET + living-wage scoring, WCAG 2.1 AA controls, and zero vendor lock-in.
+      </div>
+      <div>
+        Built by <a href="https://dynamicduo.io" target="_blank" rel="noopener noreferrer">DynamicDuo LLC</a> • Sample Mecklenburg County reference data<br />
+        100% Client-Owned Codebase • Zero Training on Resident Data
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
