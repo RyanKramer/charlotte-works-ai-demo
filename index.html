@@ -60,7 +60,11 @@
           <span class="tab-badge">MVP</span>
         </button>
         <button type="button" class="portal-tab" role="tab" id="tab-directory" aria-controls="panel-directory" aria-selected="false">
-          <span data-i18n="tabDirectory">24-Partner Directory</span>
+          <span data-i18n="tabDirectory">27-Partner Directory</span>
+        </button>
+        <button type="button" class="portal-tab" role="tab" id="tab-referrals" aria-controls="panel-referrals" aria-selected="false">
+          <span data-i18n="tabReferrals">Referral Routing</span>
+          <span class="tab-badge">Live</span>
         </button>
         <button type="button" class="portal-tab" role="tab" id="tab-employer" aria-controls="panel-employer" aria-selected="false">
           <span data-i18n="tabEmployer">Employers &amp; Small Biz</span>
@@ -224,6 +228,111 @@
     </section>
 
     <!-- PANEL 3: EMPLOYERS & SMALL BUSINESS -->
+    
+    <!-- ==================== PANEL 2B: PARTNER REFERRAL-ROUTING & WARM HANDOFF ==================== -->
+    <section id="panel-referrals" class="portal-panel" role="tabpanel" aria-labelledby="tab-referrals" hidden>
+      <div class="panel-header">
+        <h2 data-i18n="refTitle">Partner Referral-Routing &amp; Warm Handoff Hub</h2>
+        <p data-i18n="refSub">Select client needs to rank matched Charlotte-Mecklenburg partners, send a simulated warm handoff, and track referral status from Pending to Accepted to Enrolled.</p>
+      </div>
+
+      <div class="ref-notice" role="note">
+        <strong>Illustrative Prototype Notice:</strong> Client aliases and handoff records below are <em>synthetic sample data</em> (zero real PII) demonstrating closed-loop referral tracking across Charlotte Works &amp; CELC partners.
+      </div>
+
+      <div class="ref-layout">
+        <!-- Left: Need Selector -->
+        <div class="card ref-builder">
+          <div class="card-head">
+            <h3>1. Select Job Seeker Needs</h3>
+            <span class="tag tag-forest" id="ref-selected-count">2 needs selected</span>
+          </div>
+
+          <div class="ref-client-row">
+            <label class="field-label" for="ref-client-alias">Client Alias (Synthetic / De-Identified)</label>
+            <input type="text" id="ref-client-alias" class="text-input" value="Sample Client #CW-408 (West CLT)" />
+          </div>
+
+          <div class="ref-client-row">
+            <label class="field-label" for="ref-lang-pref">Preferred Language</label>
+            <select id="ref-lang-pref" class="select-input">
+              <option value="any">Any Language (EN / ES)</option>
+              <option value="ES">Español Required</option>
+              <option value="EN">English</option>
+            </select>
+          </div>
+
+          <div class="field-label" style="margin-top:12px;">Wraparound &amp; Training Needs</div>
+          <div class="ref-need-grid" id="ref-need-grid">
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="childcare" checked /> Childcare</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="esl" /> ESL / Bilingual</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="transit" /> Transit / CATS</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="ged" /> GED / HSE</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="training" checked /> IT / Career Training</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="housing" /> Housing / Utilities</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="digital" /> Digital Literacy</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="reentry" /> Reentry Support</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="disability" /> Disability / Voc Rehab</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="youth" /> Youth Pathways</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="veteran" /> Veteran Services</label>
+            <label class="need-chip"><input type="checkbox" name="ref-need" value="smallbiz" /> Small Business</label>
+          </div>
+
+          <div class="ref-client-row" style="margin-top:12px;">
+            <label class="field-label" for="ref-note-input">Warm Handoff Context Note</label>
+            <textarea id="ref-note-input" class="text-input" rows="2" placeholder="Optional navigator context (e.g., prefers evening cohort, needs CATS pass before start date)...">Completed initial career navigation; ready for immediate intake call.</textarea>
+          </div>
+
+          <div class="ref-actions">
+            <button type="button" class="btn-primary" id="btn-ref-bundle">Send Top-3 Warm Referral Bundle</button>
+            <button type="button" class="btn-secondary" id="btn-ref-clear">Reset Needs</button>
+          </div>
+          <div id="ref-toast" class="ref-toast" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <!-- Right: Ranked Partner Matches -->
+        <div class="card ref-matches">
+          <div class="card-head">
+            <h3>2. Ranked Partner Matches</h3>
+            <span class="tag tag-navy" id="ref-match-count">0 matches</span>
+          </div>
+          <div id="ref-match-list" class="ref-match-list"></div>
+        </div>
+      </div>
+
+      <!-- Closed-Loop Referral Tracker -->
+      <div class="card ref-tracker-card">
+        <div class="ref-tracker-head">
+          <div>
+            <h3>3. Closed-Loop Referral Status Tracker (Illustrative Sample Queue)</h3>
+            <p class="muted-sm">Click any status action to simulate partner intake updates: <strong>Pending → Accepted → Enrolled</strong>.</p>
+          </div>
+          <div class="ref-kpi-pills" id="ref-kpi-pills"></div>
+        </div>
+        <div class="ref-filter-bar" role="group" aria-label="Filter referrals by status">
+          <button type="button" class="util-btn active" data-ref-status="all">All</button>
+          <button type="button" class="util-btn" data-ref-status="Pending">Pending</button>
+          <button type="button" class="util-btn" data-ref-status="Accepted">Accepted</button>
+          <button type="button" class="util-btn" data-ref-status="Enrolled">Enrolled</button>
+        </div>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Client Alias (Sample)</th>
+                <th>Partner &amp; Neighborhood</th>
+                <th>Needs Routed</th>
+                <th>Status</th>
+                <th>Advance Workflow</th>
+              </tr>
+            </thead>
+            <tbody id="ref-tracker-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="panel-employer" class="portal-panel" role="tabpanel" aria-labelledby="tab-employer" hidden>
       <div class="card" style="margin-bottom:22px;">
         <h2 data-i18n="empTitle">Employer Talent &amp; Wage Benchmarking (Phase 2 Preview)</h2>

@@ -496,4 +496,242 @@
   renderDirectory();
   renderEmployerBenchmark();
   renderCostModel();
+
+
+// ==================== PARTNER REFERRAL-ROUTING & WARM HANDOFF ====================
+const NEED_LABELS = {
+  childcare: "Childcare",
+  esl: "ESL / Bilingual",
+  transit: "Transit / CATS",
+  ged: "GED / HSE",
+  training: "IT / Career Training",
+  housing: "Housing / Utilities",
+  digital: "Digital Literacy",
+  reentry: "Reentry Support",
+  disability: "Disability / Voc Rehab",
+  youth: "Youth Pathways",
+  veteran: "Veteran Services",
+  smallbiz: "Small Business"
+};
+
+let referralSeq = 412;
+let activeRefStatusFilter = "all";
+const referralsQueue = [
+  {
+    id: "REF-2026-409",
+    client: "Sample Client #CW-392 (East CLT)",
+    partnerId: "per-scholas",
+    partnerName: "Per Scholas Charlotte",
+    neighborhood: "Uptown / South End Charlotte",
+    needs: ["training", "digital"],
+    status: "Enrolled",
+    updatedAt: "Dec 22, 2026",
+    note: "Accepted into January IT Support cohort; laptop loan confirmed via CML."
+  },
+  {
+    id: "REF-2026-410",
+    client: "Sample Client #CW-401 (West CLT)",
+    partnerId: "ccri",
+    partnerName: "Child Care Resources Inc. (CCRI)",
+    neighborhood: "South End / Mecklenburg-Wide",
+    needs: ["childcare"],
+    status: "Accepted",
+    updatedAt: "Dec 23, 2026",
+    note: "Voucher eligibility verified; provider shortlist sent to family."
+  },
+  {
+    id: "REF-2026-411",
+    client: "Sample Client #CW-405 (North CLT)",
+    partnerId: "latin-american-coalition",
+    partnerName: "Latin American Coalition (La Coalición)",
+    neighborhood: "Central Ave / East Charlotte",
+    needs: ["esl", "housing"],
+    status: "Pending",
+    updatedAt: "Dec 23, 2026",
+    note: "Bilingual navigator intake requested for evening ESL + rental bridge."
+  }
+];
+
+function getSelectedRefNeeds() {
+  return Array.from(document.querySelectorAll('input[name="ref-need"]:checked')).map((el) => el.value);
+}
+
+function getRankedReferralPartners() {
+  const needs = getSelectedRefNeeds();
+  const langPref = document.getElementById("ref-lang-pref")?.value || "any";
+
+  return DATA.partners
+    .map((p) => {
+      if (langPref !== "any" && !p.languages.includes(langPref)) return null;
+      const matched = needs.filter((n) => (p.wraparoundTags || []).includes(n));
+      if (needs.length > 0 && matched.length === 0) return null;
+      const coverage = needs.length > 0 ? matched.length / needs.length : 0.5;
+      const langBonus = langPref === "ES" && p.languages.includes("ES") ? 8 : 0;
+      const score = Math.min(99, Math.round(58 + coverage * 34 + matched.length * 4 + langBonus));
+      return { partner: p, matched, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || b.matched.length - a.matched.length);
+}
+
+function showRefToast(msg) {
+  const toast = document.getElementById("ref-toast");
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.hidden = false;
+  clearTimeout(window.__refToastTimer);
+  window.__refToastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+}
+
+function sendWarmReferral(partnerId) {
+  const p = DATA.partners.find((x) => x.id === partnerId);
+  if (!p) return;
+  const needs = getSelectedRefNeeds();
+  const matched = needs.filter((n) => (p.wraparoundTags || []).includes(n));
+  const client = (document.getElementById("ref-client-alias")?.value || "").trim() || "Sample Client #CW-NEW";
+  const note = (document.getElementById("ref-note-input")?.value || "").trim() || "Warm handoff initiated via Ecosystem Navigator.";
+  referralSeq += 1;
+  referralsQueue.unshift({
+    id: "REF-2026-" + referralSeq,
+    client,
+    partnerId: p.id,
+    partnerName: p.name,
+    neighborhood: p.neighborhood || p.location,
+    needs: matched.length ? matched : (needs.length ? needs : ["training"]),
+    status: "Pending",
+    updatedAt: "Just now (Dec 23, 2026)",
+    note
+  });
+  renderReferralTracker();
+  showRefToast(`Warm referral ${"REF-2026-" + referralSeq} routed to ${p.name} (Status: Pending).`);
+}
+
+function advanceReferralStatus(refId) {
+  const item = referralsQueue.find((r) => r.id === refId);
+  if (!item) return;
+  if (item.status === "Pending") {
+    item.status = "Accepted";
+    item.updatedAt = "Accepted • Dec 23, 2026";
+  } else if (item.status === "Accepted") {
+    item.status = "Enrolled";
+    item.updatedAt = "Enrolled • Dec 23, 2026";
+  }
+  renderReferralTracker();
+}
+
+function renderReferralMatches() {
+  const needs = getSelectedRefNeeds();
+  const countEl = document.getElementById("ref-selected-count");
+  if (countEl) countEl.textContent = `${needs.length} need${needs.length === 1 ? "" : "s"} selected`;
+
+  const ranked = getRankedReferralPartners();
+  const matchCountEl = document.getElementById("ref-match-count");
+  if (matchCountEl) matchCountEl.textContent = `${ranked.length} matched partner${ranked.length === 1 ? "" : "s"}`;
+
+  const listEl = document.getElementById("ref-match-list");
+  if (!listEl) return;
+
+  if (!ranked.length) {
+    listEl.innerHTML = `<p class="muted-sm">No partners match that exact combination. Try broadening the language filter or selecting another need.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = ranked.slice(0, 10).map(({ partner: p, matched, score }) => `
+    <article class="ref-match-card">
+      <div class="ref-match-top">
+        <div>
+          <strong>${p.name}</strong>
+          <div class="muted-sm">📍 ${p.neighborhood || p.location} • ${p.cost} • ${p.languages.join(" / ")}</div>
+        </div>
+        <span class="match-score-pill">${score}% Match</span>
+      </div>
+      <div class="ref-match-tags">
+        ${matched.map((t) => `<span class="tag tag-forest">${NEED_LABELS[t] || t}</span>`).join("")}
+        <span class="tag">${p.category}</span>
+      </div>
+      ${p.eligibility ? `<p class="ref-elig"><strong>Eligibility:</strong> ${p.eligibility}</p>` : ""}
+      <div class="ref-match-foot">
+        <span class="muted-sm">☎ ${p.phone}</span>
+        <button type="button" class="btn-primary btn-sm" data-send-ref="${p.id}">Send Warm Referral</button>
+      </div>
+    </article>
+  `).join("");
+
+  listEl.querySelectorAll("[data-send-ref]").forEach((btn) => {
+    btn.addEventListener("click", () => sendWarmReferral(btn.getAttribute("data-send-ref")));
+  });
+}
+
+function renderReferralTracker() {
+  const tbody = document.getElementById("ref-tracker-tbody");
+  const kpiEl = document.getElementById("ref-kpi-pills");
+  if (!tbody) return;
+
+  const counts = {
+    Pending: referralsQueue.filter((r) => r.status === "Pending").length,
+    Accepted: referralsQueue.filter((r) => r.status === "Accepted").length,
+    Enrolled: referralsQueue.filter((r) => r.status === "Enrolled").length
+  };
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <span class="status-pill status-pending">Pending: ${counts.Pending}</span>
+      <span class="status-pill status-accepted">Accepted: ${counts.Accepted}</span>
+      <span class="status-pill status-enrolled">Enrolled: ${counts.Enrolled}</span>
+    `;
+  }
+
+  const visible = activeRefStatusFilter === "all"
+    ? referralsQueue
+    : referralsQueue.filter((r) => r.status === activeRefStatusFilter);
+
+  tbody.innerHTML = visible.map((r) => {
+    const nextLabel = r.status === "Pending" ? "Mark Accepted →" : r.status === "Accepted" ? "Mark Enrolled ✓" : "Closed-Loop Complete";
+    const statusClass = r.status === "Pending" ? "status-pending" : r.status === "Accepted" ? "status-accepted" : "status-enrolled";
+    return `
+      <tr>
+        <td><strong>${r.id}</strong><div class="muted-sm">${r.updatedAt}</div></td>
+        <td>${r.client}<div class="muted-sm">${r.note}</div></td>
+        <td><strong>${r.partnerName}</strong><div class="muted-sm">${r.neighborhood}</div></td>
+        <td>${r.needs.map((n) => `<span class="tag">${NEED_LABELS[n] || n}</span>`).join(" ")}</td>
+        <td><span class="status-pill ${statusClass}">${r.status}</span></td>
+        <td>
+          ${r.status === "Enrolled"
+            ? `<span class="muted-sm">✓ Completed</span>`
+            : `<button type="button" class="btn-secondary btn-sm" data-advance-ref="${r.id}">${nextLabel}</button>`}
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  tbody.querySelectorAll("[data-advance-ref]").forEach((btn) => {
+    btn.addEventListener("click", () => advanceReferralStatus(btn.getAttribute("data-advance-ref")));
+  });
+}
+
+document.querySelectorAll('input[name="ref-need"]').forEach((cb) => {
+  cb.addEventListener("change", renderReferralMatches);
+});
+document.getElementById("ref-lang-pref")?.addEventListener("change", renderReferralMatches);
+document.getElementById("btn-ref-bundle")?.addEventListener("click", () => {
+  const top3 = getRankedReferralPartners().slice(0, 3);
+  if (!top3.length) return;
+  top3.forEach(({ partner }) => sendWarmReferral(partner.id));
+  showRefToast(`Sent warm referral bundle to ${top3.map((x) => x.partner.name).join(", ")}.`);
+});
+document.getElementById("btn-ref-clear")?.addEventListener("click", () => {
+  document.querySelectorAll('input[name="ref-need"]').forEach((cb) => { cb.checked = false; });
+  renderReferralMatches();
+});
+document.querySelectorAll("[data-ref-status]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-ref-status]").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeRefStatusFilter = btn.getAttribute("data-ref-status");
+    renderReferralTracker();
+  });
+});
+
+renderReferralMatches();
+renderReferralTracker();
+
 })();
