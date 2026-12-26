@@ -46,7 +46,7 @@
   <!-- Sticky Site Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#main-content" class="brand" aria-label="Charlotte Works Ecosystem Navigator Home">
+      <a href="#main-content" class="brand" aria-label="CW Charlotte Works &amp; CELC Workforce &amp; Ecosystem Navigator, home">
         <span class="brand-mark" aria-hidden="true">CW</span>
         <span>
           <span class="brand-title">Charlotte Works &amp; CELC</span><br />
@@ -54,7 +54,9 @@
         </span>
       </a>
 
-      <nav class="portal-nav" role="tablist" aria-label="Ecosystem portal views">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="portalNav"><span class="menu-toggle-bars" aria-hidden="true"></span> <span data-i18n="menu">Menu</span></button>
+
+      <nav class="portal-nav" id="portalNav" role="tablist" aria-label="Ecosystem portal views">
         <button type="button" class="portal-tab" role="tab" id="tab-seeker" aria-controls="panel-seeker" aria-selected="true">
           <span data-i18n="tabSeeker">Job Seeker Navigator</span>
           <span class="tab-badge">MVP</span>

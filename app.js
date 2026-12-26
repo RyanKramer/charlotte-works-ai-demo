@@ -734,4 +734,43 @@ document.querySelectorAll("[data-ref-status]").forEach((btn) => {
 renderReferralMatches();
 renderReferralTracker();
 
+
+  // Mobile polish: collapse portal tabs into a Menu drawer
+  (function () {
+    var btn = document.getElementById("menuToggle");
+    var nav = document.getElementById("portalNav");
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    }
+    btn.addEventListener("click", function () { setOpen(btn.getAttribute("aria-expanded") !== "true"); });
+    nav.addEventListener("click", function (e) { if (e.target.closest(".portal-tab")) setOpen(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { setOpen(false); btn.focus(); }
+    });
+    var mq = window.matchMedia("(min-width: 861px)");
+    var onChange = function () { if (mq.matches) setOpen(false); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+  })();
+})();
+
+/* Mobile polish: move accessibility & language controls into the mobile Menu drawer */
+(function () {
+  var bar = document.querySelector(".utility-bar");
+  var nav = document.getElementById("portalNav");
+  if (!bar || !nav || !bar.parentNode) return;
+  var anchor = document.createComment("utility-bar-home");
+  bar.parentNode.insertBefore(anchor, bar);
+  var mq = window.matchMedia("(max-width: 860px)");
+  function place() {
+    if (mq.matches) {
+      if (bar.parentNode !== nav) { nav.appendChild(bar); bar.classList.add("in-drawer"); }
+    } else if (anchor.parentNode && bar.previousSibling !== anchor) {
+      anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+      bar.classList.remove("in-drawer");
+    }
+  }
+  place();
+  if (mq.addEventListener) mq.addEventListener("change", place); else if (mq.addListener) mq.addListener(place);
 })();

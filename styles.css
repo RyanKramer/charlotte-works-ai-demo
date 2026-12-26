@@ -973,3 +973,40 @@ textarea { resize: vertical; min-height: 82px; }
 @media (max-width: 860px) {
   .ref-layout { grid-template-columns: 1fr; }
 }
+
+/* Contrast polish */
+.portal-tab[aria-selected="false"] .tab-badge { color: #8A3F10; }
+[data-i18n="btnNavigate"] { background-color: #B4531A; }
+
+/* Mobile polish: single-row header with Menu drawer, compact top bars */
+.menu-toggle { display: none; }
+@media (max-width: 860px) {
+  .site-header { position: relative; }
+  .header-inner { flex-wrap: nowrap; gap: 10px; padding: 10px 16px; }
+  .header-inner .brand { min-width: 0; }
+  .menu-toggle { display: inline-flex; align-items: center; gap: 7px; flex: none; margin-left: auto; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--forest); background: var(--forest); color: #fff; font: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+  .menu-toggle-bars { display: inline-block; width: 14px; height: 2px; background: currentColor; box-shadow: 0 -4px 0 currentColor, 0 4px 0 currentColor; margin: 4px 0; }
+  .portal-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 60; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px rgba(0,0,0,.12); padding: 6px 16px 12px; flex-direction: column; align-items: stretch; gap: 2px; }
+  .portal-nav.is-open { display: flex; }
+  .portal-tab { justify-content: flex-start; min-height: 44px; border-radius: 10px; }
+  .proto-banner-inner { flex-wrap: nowrap; gap: 8px; }
+  .proto-banner-inner > span:first-child { min-width: 0; font-size: 0.78rem; line-height: 1.3; }
+  .proto-pill { display: none; }
+  .utility-bar-inner { flex-wrap: wrap; gap: 6px 10px; padding: 5px 16px; }
+  .a11y-controls, .lang-controls { flex-wrap: wrap; gap: 4px; }
+  .util-label { font-size: 0.72rem; white-space: nowrap; }
+  .util-btn { padding: 3px 7px; font-size: 0.76rem; white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .lang-controls .util-label, .a11y-controls .util-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .utility-bar-inner { justify-content: space-between; }
+}
+@media (max-width: 860px) {
+  .utility-bar.in-drawer { width: 100%; border-top: 1px solid var(--border); margin-top: 6px; background: transparent; }
+  .utility-bar.in-drawer .utility-bar-inner { padding: 8px 0 2px; }
+  .utility-bar.in-drawer .util-label { position: static !important; width: auto; height: auto; clip: auto; overflow: visible; }
+  .brand-title { white-space: normal; }
+}
+@media (max-width: 359px) {
+  .brand-title { font-size: 0.95rem; }
+}
