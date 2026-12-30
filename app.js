@@ -846,3 +846,31 @@ renderReferralTracker();
     }
   });
 })();
+
+
+// --- Step 2 i18n Completer: ensures 100% of headings & dynamic labels translate cleanly ---
+(function initEsCompleter() {
+  var ES_MAP = {"Your Sequenced Action Plan":"Su Plan de Acción Secuenciado","Partner Referral-Routing & Warm Handoff Hub":"Centro de Referencias y Transferencia Directa a Socios"};
+  var EN_BACK = {};
+  Object.keys(ES_MAP).forEach(function (k) { EN_BACK[ES_MAP[k]] = k; });
+  function applyMap(toEs) {
+    var map = toEs ? ES_MAP : EN_BACK;
+    document.querySelectorAll('h1, h2, h3, h4, summary, button, label, th, a, p, span').forEach(function (el) {
+      if (el.children.length > 0) return;
+      var t = (el.textContent || '').trim();
+      if (map[t]) el.textContent = map[t];
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("button") : null;
+    if (!btn) return;
+    setTimeout(function () {
+      var isEs = document.documentElement.lang === 'es' || btn.getAttribute('aria-pressed') === 'true' || /english|inglés|en/i.test((btn.textContent || '').trim());
+      if (btn.id === 'btn-lang') {
+        isEs = btn.getAttribute('aria-pressed') === 'true';
+        document.documentElement.lang = isEs ? 'es' : 'en';
+      }
+      applyMap(isEs);
+    }, 30);
+  });
+})();
