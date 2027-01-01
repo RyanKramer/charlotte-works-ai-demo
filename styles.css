@@ -1022,3 +1022,171 @@ textarea { resize: vertical; min-height: 82px; }
 [aria-invalid="true"] { border-color: #B91C1C !important; box-shadow: 0 0 0 2px rgba(185,28,28,0.18); }
 .field-error-msg { color: #991B1B; font-size: 0.82rem; font-weight: 600; margin-top: 0.25rem; display: block; }
 @media (max-width: 720px) { .site-header { padding: 0.55rem 0 !important; } .site-header .header-inner { flex-wrap: nowrap !important; gap: 0.5rem !important; } .site-header .brand-sub, .site-header .header-nav { display: none !important; } .site-header .brand-title { font-size: 0.94rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+
+/* === Deepened AI Career Navigator: Comparison Table, Milestone Tracker & Bilingual Coach === */
+.cw-deep-box {
+  margin-top: 1.25rem;
+  padding: 1.15rem;
+  border: 1px solid #D3DCE6;
+  border-radius: 12px;
+  background: #F8FAFC;
+}
+.cw-deep-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.cw-deep-head h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #163A5F;
+}
+.cw-badge-sample {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #E6F0FA;
+  color: #163A5F;
+}
+.cw-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.cw-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cw-compare-table th, .cw-compare-table td {
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid #E2E8F0;
+  vertical-align: top;
+}
+.cw-compare-table th {
+  background: #163A5F;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.cw-wage-delta {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #14532D;
+  background: #DCFCE7;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  margin-top: 0.2rem;
+}
+.cw-handoff-btn {
+  border: 1px solid #163A5F;
+  background: #FFFFFF;
+  color: #163A5F;
+  border-radius: 6px;
+  padding: 0.32rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.cw-handoff-btn:hover { background: #163A5F; color: #FFFFFF; }
+.cw-progress-track {
+  height: 8px;
+  background: #DCE5EE;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+.cw-progress-fill {
+  height: 100%;
+  background: #1B6B4A;
+  transition: width 0.2s ease;
+}
+.cw-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cw-checklist li label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: #1E293B;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+}
+.cw-prompt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+.cw-prompt-chip {
+  border: 1px solid #94A3B8;
+  background: #FFFFFF;
+  color: #163A5F;
+  border-radius: 999px;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cw-prompt-chip:hover { background: #163A5F; color: #FFFFFF; border-color: #163A5F; }
+.cw-coach-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+.cw-msg {
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.cw-msg-user {
+  background: #163A5F;
+  color: #FFFFFF;
+  align-self: flex-end;
+  max-width: 88%;
+}
+.cw-msg-ai {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #1E293B;
+}
+.cw-coach-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.cw-coach-input {
+  flex: 1 1 200px;
+  padding: 0.58rem 0.8rem;
+  border: 1.5px solid #94A3B8;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+.cw-field-err {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9B1C1C;
+}

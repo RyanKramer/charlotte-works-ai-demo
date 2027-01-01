@@ -874,3 +874,209 @@ renderReferralTracker();
     }, 30);
   });
 })();
+
+
+// === Deepened AI Career Navigator Extension (Bilingual EN/ES) ===
+(function initDeepCareerNavigator() {
+  var DATA = window.CW_DATA;
+  if (!DATA) return;
+
+  var compareWrap = document.getElementById("cw-compare-wrap");
+  var compareTbody = document.getElementById("cw-compare-tbody");
+  var checklistWrap = document.getElementById("cw-checklist-wrap");
+  var checklistEl = document.getElementById("cw-checklist-items");
+  var checkProgress = document.getElementById("cw-check-progress");
+  var progressBar = document.getElementById("cw-progress-bar");
+  var coachThread = document.getElementById("cw-coach-thread");
+  var coachForm = document.getElementById("cw-coach-form");
+  var coachInput = document.getElementById("cw-coach-input");
+  var coachErr = document.getElementById("cw-coach-err");
+  var navForm = document.getElementById("navigator-form");
+  var lastTopOccs = DATA.occupations.slice(0, 3);
+
+  function isEs() { return document.documentElement.lang === "es"; }
+
+  function syncLabels() {
+    var es = isEs();
+    var map = {
+      "cw-compare-title": es ? "Comparación de Rutas Profesionales (Muestra)" : "Side-by-Side Pathway Comparison (Sample)",
+      "cw-compare-badge": es ? "Salario Digno Mecklenburg: $22.85/h" : "Mecklenburg Living Wage: $22.85/hr",
+      "cw-th-path": es ? "Ruta" : "Pathway",
+      "cw-th-wage": es ? "Salario Medio" : "Median Wage",
+      "cw-th-train": es ? "Capacitación" : "Training",
+      "cw-th-action": es ? "Siguiente Paso" : "Next Action",
+      "cw-check-title": es ? "Plan de Hitos 30-60-90 Días (Muestra)" : "30-60-90 Day Milestone Tracker (Sample)",
+      "cw-coach-title": es ? "Pregunte al Navegador de Carrera IA (Vista Previa)" : "Ask the AI Career Navigator (Follow-Up Preview)",
+      "cw-coach-badge": es ? "IA de Muestra · Sin PII" : "Sample Grounded AI · Zero PII",
+      "cw-coach-submit": es ? "Preguntar" : "Ask Coach"
+    };
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = map[id];
+    });
+    if (coachInput) {
+      coachInput.placeholder = es
+        ? "Pregunte sobre salarios, financiamiento WIOA, cuidado infantil o empleadores..."
+        : "Ask about wages, WIOA funding, childcare, or local employers...";
+    }
+    var chipTexts = es
+      ? { compare: "Comparar 3 rutas principales", wioa: "¿Cómo funciona el financiamiento WIOA?", barriers: "¿Si necesito cuidado infantil o transporte?", evening: "Ver horarios flexibles / nocturnos" }
+      : { compare: "Compare top 3 pathways", wioa: "How does WIOA tuition funding work?", barriers: "What if I need childcare or transit first?", evening: "Show flexible / evening training options" };
+    document.querySelectorAll(".cw-prompt-chip").forEach(function (btn) {
+      var k = btn.getAttribute("data-q");
+      if (chipTexts[k]) btn.textContent = chipTexts[k];
+    });
+    renderComparisonAndChecklist();
+  }
+
+  function renderComparisonAndChecklist() {
+    var es = isEs();
+    if (compareTbody && lastTopOccs.length) {
+      compareTbody.innerHTML = lastTopOccs.map(function (occ) {
+        var delta = occ.medianHourly - DATA.livingWageMecklenburg.singleAdult;
+        var deltaLabel = delta >= 0
+          ? ("+$" + delta.toFixed(2) + (es ? "/h sobre salario digno" : "/hr vs living wage"))
+          : ("$" + Math.abs(delta).toFixed(2) + (es ? "/h meta inicial" : "/hr entry ramp"));
+        return "<tr>" +
+          "<td><strong>" + occ.title + "</strong><br><span style='font-size:0.78rem;color:#475569'>" + occ.sector + " · " + occ.demandGrowth + "</span></td>" +
+          "<td><strong>$" + occ.medianHourly.toFixed(2) + "/hr</strong><br><span class='cw-wage-delta'>" + deltaLabel + "</span></td>" +
+          "<td>" + occ.trainingTime + "</td>" +
+          "<td><button type='button' class='cw-handoff-btn' data-occ-title='" + occ.title.replace(/'/g, "") + "'>" + (es ? "Enviar Referencia →" : "Warm Handoff →") + "</button></td>" +
+        "</tr>";
+      }).join("");
+      compareTbody.querySelectorAll(".cw-handoff-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var refTab = document.getElementById("tab-referrals");
+          if (refTab) {
+            refTab.click();
+            refTab.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+    }
+
+    if (checklistEl && lastTopOccs.length) {
+      var top = lastTopOccs[0];
+      var steps = es ? [
+        "Días 1–15: Confirmar apoyos integrales (cuidado infantil, pase CATS o computadora) antes de iniciar clases.",
+        "Días 15–30: Completar inscripción WIOA en NCWorks Career Center para verificar elegibilidad de matrícula gratuita.",
+        "Días 30–60: Iniciar cohorte para " + top.title + " (" + top.trainingTime + ").",
+        "Días 60–90: Entrevista simulada con Charlotte Works y conexión con empleadores locales (" + top.employers.slice(0, 2).join(", ") + ")."
+      ] : [
+        "Days 1–15: Confirm wraparound supports (childcare, CATS transit pass, or laptop) before classes begin.",
+        "Days 15–30: Complete WIOA intake at NCWorks Career Center to confirm tuition-free training eligibility.",
+        "Days 30–60: Enroll in " + top.title + " credential cohort (" + top.trainingTime + ").",
+        "Days 60–90: Complete Charlotte Works mock interview and connect with local employers (" + top.employers.slice(0, 2).join(", ") + ")."
+      ];
+      checklistEl.innerHTML = steps.map(function (s, idx) {
+        return "<li><label><input type='checkbox' class='cw-step-cb' data-step='" + idx + "'><span>" + s + "</span></label></li>";
+      }).join("");
+      function updateProg() {
+        var total = steps.length;
+        var done = checklistEl.querySelectorAll(".cw-step-cb:checked").length;
+        if (checkProgress) checkProgress.textContent = es ? (done + " de " + total + " completados") : (done + " of " + total + " completed");
+        if (progressBar) progressBar.style.width = Math.round((done / total) * 100) + "%";
+      }
+      checklistEl.querySelectorAll(".cw-step-cb").forEach(function (cb) { cb.addEventListener("change", updateProg); });
+      updateProg();
+    }
+  }
+
+  function answerCoach(questionKeyOrText) {
+    if (!coachThread) return;
+    var es = isEs();
+    var q = questionKeyOrText.toLowerCase();
+    var top = lastTopOccs[0] || DATA.occupations[0];
+    var sec = lastTopOccs[1] || DATA.occupations[1];
+    var reply = "";
+
+    if (q === "compare" || q.indexOf("compar") !== -1) {
+      reply = es
+        ? "Comparación rápida (Muestra): 1) " + top.title + " ($" + top.medianHourly.toFixed(2) + "/h, " + top.trainingTime + ") vs. 2) " + sec.title + " ($" + sec.medianHourly.toFixed(2) + "/h, " + sec.trainingTime + "). Ambas superan o igualan la referencia local y cuentan con empleadores activos en Mecklenburg."
+        : "Quick comparison (Sample): 1) " + top.title + " ($" + top.medianHourly.toFixed(2) + "/hr, " + top.trainingTime + ") vs. 2) " + sec.title + " ($" + sec.medianHourly.toFixed(2) + "/hr, " + sec.trainingTime + "). Both align with high-demand Mecklenburg employers (" + top.employers.slice(0, 2).join(", ") + ").";
+    } else if (q === "wioa" || q.indexOf("wioa") !== -1 || q.indexOf("pay") !== -1 || q.indexOf("tuition") !== -1 || q.indexOf("pagar") !== -1) {
+      reply = es
+        ? "Financiamiento WIOA (Muestra): Los centros NCWorks Career Center operados por Charlotte Works cubren matrícula, libros y exámenes de certificación para programas aprobados en ETPL (como CPCC y Per Scholas) para residentes elegibles del condado de Mecklenburg."
+        : "WIOA Funding Guide (Sample): Charlotte Works / NCWorks Career Centers can cover tuition, books, and exam vouchers for ETPL-approved training (such as CPCC and Per Scholas) for eligible Mecklenburg County residents — zero student loans required.";
+    } else if (q === "barriers" || q.indexOf("child") !== -1 || q.indexOf("transit") !== -1 || q.indexOf("cuidado") !== -1 || q.indexOf("transporte") !== -1) {
+      reply = es
+        ? "Apoyos Integrales Primero (Muestra): Antes de inscribirse, podemos conectar una referencia cálida con Mecklenburg County DSS (subsidios de cuidado infantil) y CATS / apoyo de transporte para que ningún obstáculo interrumpa su capacitación."
+        : "Stabilize First (Sample): Before enrollment starts, we can send a warm handoff to Mecklenburg County DSS (childcare subsidies) and CATS transit support so logistics never interrupt your training cohort.";
+    } else if (q === "evening" || q.indexOf("evening") !== -1 || q.indexOf("flex") !== -1 || q.indexOf("nocturn") !== -1) {
+      reply = es
+        ? "Opciones Flexibles y Nocturnas (Muestra): CPCC Corporate & Continuing Education, Goodwill Southern Piedmont y cohortes híbridas de Per Scholas ofrecen horarios vespertinos y de fin de semana para personas que trabajan actualmente."
+        : "Flexible & Evening Cohorts (Sample): CPCC Continuing Education, Goodwill Industries of the Southern Piedmont, and hybrid cohorts offer evening/part-time tracks designed for working adults.";
+    } else {
+      reply = es
+        ? "Orientación Basada en Datos de Mecklenburg (Muestra): Para su consulta sobre '" + questionKeyOrText + "', recomendamos iniciar con " + top.title + " ($" + top.medianHourly.toFixed(2) + "/h) y programar una cita gratuita en NCWorks Career Center Charlotte."
+        : "Grounded Mecklenburg Guidance (Sample): For '" + questionKeyOrText + "', your top aligned pathway is " + top.title + " ($" + top.medianHourly.toFixed(2) + "/hr median, " + top.demandGrowth + "). Next step: " + top.nextStep;
+    }
+
+    var uDiv = document.createElement("div");
+    uDiv.className = "cw-msg cw-msg-user";
+    uDiv.textContent = questionKeyOrText === "compare" ? (es ? "Comparar 3 rutas principales" : "Compare top 3 pathways")
+      : questionKeyOrText === "wioa" ? (es ? "¿Cómo funciona el financiamiento WIOA?" : "How does WIOA tuition funding work?")
+      : questionKeyOrText === "barriers" ? (es ? "¿Si necesito cuidado infantil o transporte?" : "What if I need childcare or transit first?")
+      : questionKeyOrText === "evening" ? (es ? "Ver horarios flexibles / nocturnos" : "Show flexible / evening training options")
+      : questionKeyOrText;
+
+    var aDiv = document.createElement("div");
+    aDiv.className = "cw-msg cw-msg-ai";
+    aDiv.textContent = reply;
+
+    coachThread.appendChild(uDiv);
+    coachThread.appendChild(aDiv);
+  }
+
+  document.querySelectorAll(".cw-prompt-chip").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      answerCoach(btn.getAttribute("data-q") || "compare");
+    });
+  });
+
+  if (coachForm) {
+    coachForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = (coachInput && coachInput.value || "").trim();
+      if (!val) {
+        if (coachInput) coachInput.setAttribute("aria-invalid", "true");
+        if (coachErr) {
+          coachErr.textContent = isEs() ? "Por favor escriba una pregunta de seguimiento." : "Please enter a follow-up question or pick a quick prompt above.";
+          coachErr.hidden = false;
+        }
+        if (coachInput) coachInput.focus();
+        return;
+      }
+      if (coachInput) coachInput.removeAttribute("aria-invalid");
+      if (coachErr) { coachErr.hidden = true; coachErr.textContent = ""; }
+      answerCoach(val);
+      coachInput.value = "";
+    });
+  }
+
+  if (navForm) {
+    navForm.addEventListener("submit", function () {
+      setTimeout(function () {
+        if (compareWrap) compareWrap.hidden = false;
+        if (checklistWrap) checklistWrap.hidden = false;
+        renderComparisonAndChecklist();
+      }, 60);
+    });
+  }
+
+  ["lang-en", "lang-es"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", function () { setTimeout(syncLabels, 30); });
+  });
+
+  // Show comparison & checklist immediately when any preset is clicked
+  document.querySelectorAll(".preset-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setTimeout(function () {
+        if (compareWrap) compareWrap.hidden = false;
+        if (checklistWrap) checklistWrap.hidden = false;
+        renderComparisonAndChecklist();
+      }, 120);
+    });
+  });
+})();

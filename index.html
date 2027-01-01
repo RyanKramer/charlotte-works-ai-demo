@@ -193,6 +193,56 @@
               </p>
             </div>
           </div>
+
+          <!-- Deepened AI Career Navigator: Pathway Comparison, 30-60-90 Checklist & Bilingual Follow-Up Coach -->
+          <div id="cw-compare-wrap" class="cw-deep-box" hidden>
+            <div class="cw-deep-head">
+              <h3 id="cw-compare-title">Side-by-Side Pathway Comparison (Sample)</h3>
+              <span class="cw-badge-sample" id="cw-compare-badge">Mecklenburg Living Wage: $22.85/hr</span>
+            </div>
+            <div class="cw-table-scroll">
+              <table class="cw-compare-table" aria-labelledby="cw-compare-title">
+                <thead>
+                  <tr>
+                    <th scope="col" id="cw-th-path">Pathway</th>
+                    <th scope="col" id="cw-th-wage">Median Wage</th>
+                    <th scope="col" id="cw-th-train">Training</th>
+                    <th scope="col" id="cw-th-action">Next Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cw-compare-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="cw-checklist-wrap" class="cw-deep-box" hidden>
+            <div class="cw-deep-head">
+              <h3 id="cw-check-title">30-60-90 Day Milestone Tracker (Sample)</h3>
+              <span class="cw-badge-sample" id="cw-check-progress" aria-live="polite">0 of 4 completed</span>
+            </div>
+            <div class="cw-progress-track" aria-hidden="true"><div id="cw-progress-bar" class="cw-progress-fill" style="width:0%"></div></div>
+            <ul id="cw-checklist-items" class="cw-checklist"></ul>
+          </div>
+
+          <div id="cw-coach-box" class="cw-deep-box">
+            <div class="cw-deep-head">
+              <h3 id="cw-coach-title">Ask the AI Career Navigator (Follow-Up Preview)</h3>
+              <span class="cw-badge-sample" id="cw-coach-badge">Sample Grounded AI · Zero PII</span>
+            </div>
+            <div id="cw-coach-prompts" class="cw-prompt-chips" role="group" aria-label="Quick career follow-up questions">
+              <button type="button" class="cw-prompt-chip" data-q="compare">Compare top 3 pathways</button>
+              <button type="button" class="cw-prompt-chip" data-q="wioa">How does WIOA tuition funding work?</button>
+              <button type="button" class="cw-prompt-chip" data-q="barriers">What if I need childcare or transit first?</button>
+              <button type="button" class="cw-prompt-chip" data-q="evening">Show flexible / evening training options</button>
+            </div>
+            <div id="cw-coach-thread" class="cw-coach-thread" aria-live="polite"></div>
+            <form id="cw-coach-form" class="cw-coach-form" novalidate data-qb-bound="1">
+              <label for="cw-coach-input" class="sr-only" id="cw-coach-label">Ask a follow-up career question</label>
+              <input id="cw-coach-input" type="text" class="cw-coach-input" placeholder="Ask about wages, WIOA funding, childcare, or local employers..." aria-describedby="cw-coach-err">
+              <button type="submit" class="btn-primary" id="cw-coach-submit">Ask Coach</button>
+            </form>
+            <p id="cw-coach-err" class="cw-field-err" role="alert" hidden></p>
+          </div>
         </div>
       </div>
     </section>
