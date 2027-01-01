@@ -1190,3 +1190,6 @@ textarea { resize: vertical; min-height: 82px; }
   font-weight: 700;
   color: #9B1C1C;
 }
+
+#cw-coach-submit { background: #163A5F !important; color: #FFFFFF !important; border-color: #163A5F !important; }
+#cw-coach-submit:hover { background: #0E2742 !important; }
